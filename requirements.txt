@@ -1,0 +1,11 @@
+# 本地開發環境(Python 3.13 venv)套件版本鎖定
+# 用途:資料擷取/載入(scripts/)+ dbt 轉換(olist_dbt/)
+# Airflow 另外在 Docker 內安裝,不放這裡以免依賴衝突
+
+dbt-core==1.12.2
+dbt-bigquery==1.12.0
+google-cloud-bigquery==3.43.0
+pandas==3.0.5
+pyarrow==25.0.1
+db-dtypes==1.7.1
+python-dotenv==1.2.3

@@ -1,0 +1,16 @@
+# 複製成 olist_dbt/profiles.yml(已 gitignore)。
+# 用 method: oauth → 直接使用 gcloud 的 Application Default Credentials,
+# 不需要下載服務帳戶金鑰檔,較安全。
+olist_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: olist-ecommerce-portfolio
+      dataset: analytics          # 預設資料集(fallback);各層已用 +schema 覆寫成 staging/intermediate/marts
+      location: US
+      threads: 4
+      priority: interactive
+      job_execution_timeout_seconds: 300
+      job_retries: 1

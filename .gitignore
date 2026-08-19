@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 環境變數與認證(絕不進 git)
+.env
+*-key.json
+credentials.json
+application_default_credentials.json
+
+# 原始資料(太大、可重新下載;只保留資料夾)
+data/raw/*
+!data/raw/.gitkeep
+
+# dbt 產物
+olist_dbt/target/
+olist_dbt/dbt_packages/
+olist_dbt/logs/
+profiles.yml
+
+# 作業系統
+.DS_Store
+Thumbs.db
