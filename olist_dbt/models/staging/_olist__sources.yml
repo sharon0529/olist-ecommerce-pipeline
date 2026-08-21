@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw_olist
+    description: "Olist 原始資料(9 張 CSV 全量載入,全欄位 STRING)"
+    database: olist-ecommerce-portfolio   # BigQuery 專案
+    schema: raw_olist                      # BigQuery 資料集
+    tables:
+      - name: orders
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: customers
+      - name: products
+      - name: sellers
+      - name: geolocation
+      - name: category_translation
