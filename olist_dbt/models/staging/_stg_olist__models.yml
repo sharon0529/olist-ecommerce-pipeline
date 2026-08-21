@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "清洗後的訂單(粒度:一張訂單)"
+    columns:
+      - name: order_id
+        description: "訂單主鍵"
+        data_tests: [not_null, unique]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              values: [delivered, shipped, canceled, unavailable, invoiced, processing, created, approved]
+
+  - name: stg_order_items
+    description: "訂單明細(粒度:訂單內一個品項)"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [order_id, order_item_id]
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+      - name: price
+        data_tests: [not_null]
+
+  - name: stg_order_payments
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              values: [credit_card, boleto, voucher, debit_card, not_defined]
+
+  - name: stg_order_reviews
+    columns:
+      - name: review_id
+        data_tests: [not_null]
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false
+
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        description: "每張訂單的一次性顧客識別"
+        data_tests: [not_null, unique]
+      - name: customer_unique_id
+        description: "跨訂單的真人識別"
+        data_tests: [not_null]
+
+  - name: stg_products
+    columns:
+      - name: product_id
+        data_tests: [not_null, unique]
+
+  - name: stg_sellers
+    columns:
+      - name: seller_id
+        data_tests: [not_null, unique]
+
+  - name: stg_category_translation
+    columns:
+      - name: product_category_name
+        data_tests: [not_null, unique]
