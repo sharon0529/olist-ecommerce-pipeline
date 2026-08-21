@@ -3,7 +3,7 @@
 巴西電商公開資料(Olist)的 ELT 與分析專案:以 dbt 建三層星狀模型,產出 BI 儀表板與 DA 顧客分析。
 
 **主打職缺:Data Analyst + BI Analyst。** 作品集以 **BI / DA 視角** 呈現同一套產出。
-(DE 旗艦另立專案 B — 見 [`docs/00_架構設計.md`](../docs/00_架構設計.md) 的 scope 說明。)
+(DE 旗艦另立專案 B — 見 [`docs/00_架構設計.md`](docs/00_架構設計.md) 的 scope 說明。)
 
 ## 技術棧
 Python · Google BigQuery · dbt Core (三層星狀模型) · Looker Studio · GitHub
@@ -12,20 +12,23 @@ Python · Google BigQuery · dbt Core (三層星狀模型) · Looker Studio · G
 原始 CSV(9 檔）→ (Python 全量載入) → BigQuery `raw_olist` → dbt `staging` → `intermediate` → `marts`(星狀模型)→ Looker Studio / 分析 SQL
 全部用 view/table 全量重建(CREATE OR REPLACE);dbt test 作為資料品質關卡。跑在 BigQuery Sandbox(免帳單)。
 
-詳見 [`docs/00_架構設計.md`](../docs/00_架構設計.md)。
+詳見 [`docs/00_架構設計.md`](docs/00_架構設計.md)。
 
 ## 專案結構
 ```
 olist-ecommerce-pipeline/
 ├── data/raw/            # 原始 Olist CSV(gitignore,需自行下載)
-├── scripts/            # Python 擷取器 + BigQuery 載入
-├── dags/               # Airflow DAG
-├── olist_dbt/          # dbt 專案(staging / intermediate / marts)
+├── scripts/             # Python 全量載入(config / pipeline / run_ingestion)
+├── olist_dbt/           # dbt 專案
 │   ├── models/
+│   │   ├── staging/         # 9 清洗 view + sources/tests
+│   │   ├── intermediate/    # 3 訂單層級彙總
+│   │   └── marts/           # 5 維度 + 2 事實 + 7 分析 mart + tests
 │   ├── macros/
-│   ├── seeds/
 │   └── profiles.yml.example
-├── requirements.txt    # 本地開發套件(版本鎖定)
+├── docs/                # 架構設計 / 程式碼解說 / 面試文件 / 故事化講述 / Looker 指南
+├── looker_studio_dashboard_mockup.html
+├── requirements.txt     # 本地開發套件(版本鎖定)
 └── .env.example
 ```
 
@@ -57,8 +60,9 @@ Kaggle: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/da
 ## 進度
 - [x] 里程碑 1:GCP 專案 + BigQuery + dbt 環境
 - [x] 里程碑 2:raw 層 9 張表全量載入(~155 萬列)
-- [ ] 里程碑 3:dbt staging → intermediate → marts 星狀模型
-- [ ] 里程碑 4:dbt test 資料品質
-- [ ] 里程碑 5:分析 mart（漏斗 / RFM / 回購 / 配送-評分）
-- [ ] 里程碑 6:Looker Studio 儀表板
-- [ ] 里程碑 7:交付文件 + SOP 圖
+- [x] 里程碑 3:dbt staging → intermediate → marts 星狀模型
+- [x] 里程碑 4:dbt test 資料品質(39 測試全 PASS)
+- [x] 里程碑 5:分析 mart（漏斗 / RFM / 回購 / 配送-評分）
+- [x] 里程碑 6:Looker 儀表板 mockup + 建置指南(實作待操作)
+- [x] 里程碑 7:交付文件(架構 / 程式碼解說 / 面試文件 / 故事化講述)
+- [ ] 後續:Looker 實作截圖、推上 GitHub、作品集網站
