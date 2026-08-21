@@ -1,15 +1,16 @@
-# Olist E-Commerce 批次 ELT Pipeline
+# Olist E-Commerce ELT + 分析
 
-巴西電商公開資料(Olist)的批次資料工程專案:把靜態資料集重新工程化成一條「每日自動執行」的批次 ELT pipeline,並產出 BI 儀表板與顧客分析。
+巴西電商公開資料(Olist)的 ELT 與分析專案:以 dbt 建三層星狀模型,產出 BI 儀表板與 DA 顧客分析。
 
-作品集以 **DE / BI / DA 三視角** 呈現同一套產出。
+**主打職缺:Data Analyst + BI Analyst。** 作品集以 **BI / DA 視角** 呈現同一套產出。
+(DE 旗艦另立專案 B — 見 [`docs/00_架構設計.md`](../docs/00_架構設計.md) 的 scope 說明。)
 
 ## 技術棧
-Python · Apache Airflow (Docker) · Google BigQuery · dbt Core (三層星狀模型) · Looker Studio · GitHub
+Python · Google BigQuery · dbt Core (三層星狀模型) · Looker Studio · GitHub
 
 ## 架構
-原始 CSV → (Python 擷取器,按日增量) → BigQuery `raw_olist` → dbt `staging` → `intermediate` → `marts`(星狀模型)→ Looker Studio / 分析 SQL
-全程由 Airflow `@daily` 排程、可 backfill;dbt test 作為資料品質關卡。
+原始 CSV(9 檔）→ (Python 全量載入) → BigQuery `raw_olist` → dbt `staging` → `intermediate` → `marts`(星狀模型)→ Looker Studio / 分析 SQL
+全部用 view/table 全量重建(CREATE OR REPLACE);dbt test 作為資料品質關卡。跑在 BigQuery Sandbox(免帳單)。
 
 詳見 [`docs/00_架構設計.md`](../docs/00_架構設計.md)。
 
@@ -55,10 +56,9 @@ Kaggle: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/da
 
 ## 進度
 - [x] 里程碑 1:GCP 專案 + BigQuery + dbt 環境
-- [ ] 里程碑 2:Python 擷取器 + 增量載入
+- [x] 里程碑 2:raw 層 9 張表全量載入(~155 萬列)
 - [ ] 里程碑 3:dbt staging → intermediate → marts 星狀模型
-- [ ] 里程碑 4:dbt test + 顧客 SCD2
-- [ ] 里程碑 5:Airflow DAG（Docker）
-- [ ] 里程碑 6:分析 mart（漏斗 / RFM / cohort / 配送-評分）
-- [ ] 里程碑 7:Looker Studio 儀表板
-- [ ] 里程碑 8:交付文件 + SOP 圖
+- [ ] 里程碑 4:dbt test 資料品質
+- [ ] 里程碑 5:分析 mart（漏斗 / RFM / 回購 / 配送-評分）
+- [ ] 里程碑 6:Looker Studio 儀表板
+- [ ] 里程碑 7:交付文件 + SOP 圖
