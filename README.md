@@ -5,6 +5,10 @@
 **主打職缺:Data Analyst + BI Analyst。** 作品集以 **BI / DA 視角** 呈現同一套產出。
 (DE 旗艦另立專案 B — 見 [`docs/00_架構設計.md`](docs/00_架構設計.md) 的 scope 說明。)
 
+## 連結
+- 📊 Looker Studio 儀表板:https://datastudio.google.com/reporting/72751931-3e20-4dd1-abdb-803917c895d1
+- 🌐 作品集網站:https://sharon0529.github.io
+
 ## 技術棧
 Python · Google BigQuery · dbt Core (三層星狀模型) · Looker Studio · GitHub
 
